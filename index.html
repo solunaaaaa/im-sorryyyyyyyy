@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secret Message</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+background:#020412;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+text-align:center;
+}
+
+/* LOCK SCREEN */
+
+.lock-screen{
+position:absolute;
+width:100%;
+height:100%;
+background:#020412;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:10;
+}
+
+.lock-box{
+background:rgba(255,255,255,0.1);
+padding:30px;
+border-radius:15px;
+backdrop-filter:blur(10px);
+}
+
+input{
+padding:10px;
+border:none;
+border-radius:6px;
+margin-top:10px;
+text-align:center;
+}
+
+button{
+margin-top:10px;
+padding:10px 20px;
+border:none;
+border-radius:6px;
+background:#ff4d6d;
+color:white;
+cursor:pointer;
+}
+
+/* MAIN PAGE */
+
+.main{
+display:none;
+}
+
+/* Aurora */
+
+.aurora{
+position:absolute;
+width:200%;
+height:200%;
+background:
+radial-gradient(circle at 20% 40%, rgba(0,255,200,0.3), transparent 40%),
+radial-gradient(circle at 70% 30%, rgba(0,150,255,0.3), transparent 40%),
+radial-gradient(circle at 50% 70%, rgba(180,0,255,0.3), transparent 40%);
+animation:auroraMove 18s infinite alternate;
+filter:blur(70px);
+}
+
+@keyframes auroraMove{
+0%{transform:translate(-10%,-10%)}
+100%{transform:translate(10%,10%)}
+}
+
+/* Message card */
+
+.container{
+position:relative;
+z-index:5;
+background:rgba(255,255,255,0.08);
+padding:35px;
+border-radius:20px;
+backdrop-filter:blur(12px);
+max-width:350px;
+}
+
+/* Title */
+
+h1{
+font-family:'Great Vibes',cursive;
+font-size:42px;
+color:#ffb3c1;
+}
+
+/* Flower */
+
+.flower{
+position:relative;
+width:70px;
+height:70px;
+margin:auto;
+margin-bottom:15px;
+animation:bloom 3s ease forwards;
+}
+
+.petal{
+position:absolute;
+width:35px;
+height:35px;
+background:#ff4d6d;
+border-radius:50%;
+}
+
+.petal:nth-child(1){top:0;left:18px;}
+.petal:nth-child(2){left:0;top:18px;}
+.petal:nth-child(3){right:0;top:18px;}
+.petal:nth-child(4){bottom:0;left:18px;}
+
+.center{
+position:absolute;
+width:22px;
+height:22px;
+background:yellow;
+border-radius:50%;
+top:24px;
+left:24px;
+}
+
+@keyframes bloom{
+from{transform:scale(0);}
+to{transform:scale(1);}
+}
+
+/* Stars */
+
+.star{
+position:absolute;
+background:white;
+border-radius:50%;
+animation:twinkle 3s infinite;
+}
+
+@keyframes twinkle{
+0%,100%{opacity:0.2;}
+50%{opacity:1;}
+}
+
+/* Shooting stars */
+
+.shooting-star{
+position:absolute;
+width:3px;
+height:3px;
+background:white;
+box-shadow:0 0 10px white;
+animation:shoot 5s linear infinite;
+}
+
+@keyframes shoot{
+0%{transform:translate(0,0);opacity:1;}
+100%{transform:translate(-600px,300px);opacity:0;}
+}
+
+/* Hearts */
+
+.heart{
+position:absolute;
+bottom:-20px;
+color:#ff6b81;
+animation:floatUp linear infinite;
+}
+
+@keyframes floatUp{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-110vh);opacity:0;}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOCK SCREEN -->
+
+<div class="lock-screen" id="lock">
+
+<div class="lock-box">
+<h2>🔒 Enter Password</h2>
+<input type="password" id="password" placeholder="Password">
+<br>
+<button onclick="unlock()">Open</button>
+<p id="error"></p>
+</div>
+
+</div>
+
+<!-- MAIN CONTENT -->
+
+<div class="main" id="main">
+
+<div class="aurora"></div>
+
+<div class="container">
+
+<div class="flower">
+<div class="petal"></div>
+<div class="petal"></div>
+<div class="petal"></div>
+<div class="petal"></div>
+<div class="center"></div>
+</div>
+
+<h1>I'm Sorry</h1>
+
+<p>I know I made things worse and I truly regret it.</p>
+
+<p>Please don't cry jujuju… You're always my one and only ❤️</p>
+
+<p>I promise you that i wont leave you and you are mine only mine ly moree bestiee <3000 .</p>
+
+</div>
+
+</div>
+
+<script>
+
+/* PASSWORD CHECK */
+
+function unlock(){
+
+const pass=document.getElementById("password").value;
+
+if(pass==="jujuju"){
+
+document.getElementById("lock").style.display="none";
+document.getElementById("main").style.display="block";
+startEffects();
+
+}else{
+
+document.getElementById("error").innerText="Wrong password";
+
+}
+
+}
+
+/* EFFECTS */
+
+function startEffects(){
+
+/* stars */
+
+for(let i=0;i<120;i++){
+
+const star=document.createElement("div");
+star.className="star";
+
+const size=Math.random()*3;
+
+star.style.width=size+"px";
+star.style.height=size+"px";
+star.style.left=Math.random()*100+"vw";
+star.style.top=Math.random()*100+"vh";
+
+document.body.appendChild(star);
+
+}
+
+/* shooting stars */
+
+setInterval(()=>{
+
+const star=document.createElement("div");
+star.className="shooting-star";
+
+star.style.left=Math.random()*100+"vw";
+star.style.top=Math.random()*50+"vh";
+
+document.body.appendChild(star);
+
+setTimeout(()=>{star.remove()},5000);
+
+},4000);
+
+/* hearts */
+
+setInterval(()=>{
+
+const h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤";
+
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=(15+Math.random()*25)+"px";
+h.style.animationDuration=(4+Math.random()*4)+"s";
+
+document.body.appendChild(h);
+
+setTimeout(()=>{h.remove()},8000);
+
+},600);
+
+}
+
+</script>
+
+</body>
+</html>
